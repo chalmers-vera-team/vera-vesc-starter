@@ -60,12 +60,12 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.2,
+          "min_clearance": 0.25,
           "min_island_area": 10.0,
-          "min_thickness": 0.2,
-          "pad_connection": 2,
+          "min_thickness": 0.35,
+          "pad_connection": 1,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
+          "thermal_relief_gap": 0.25,
           "thermal_relief_spoke_width": 0.5
         }
       },
@@ -106,8 +106,8 @@
         "item_on_disabled_layer": "error",
         "items_not_allowed": "error",
         "length_out_of_range": "error",
-        "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "warning",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
@@ -158,10 +158,10 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.2,
-        "min_via_annular_width": 0.15,
-        "min_via_diameter": 0.6,
+        "min_through_hole_diameter": 0.25,
+        "min_track_width": 0.15,
+        "min_via_annular_width": 0.125,
+        "min_via_diameter": 0.45,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -504,7 +504,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "vera_vesc_starter.kicad_pro",
+    "filename": "vera-vesc-prot2.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -513,8 +513,8 @@
         "bus_width": 12,
         "clearance": 0.15,
         "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.4,
+        "diff_pair_width": 0.35,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -522,40 +522,194 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.25,
+        "track_width": 0.18,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
         "wire_width": 6
       },
       {
-        "clearance": 0.3,
-        "name": "Motor_Phase",
+        "clearance": 0.15,
+        "name": "Gate_Drive",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": -1,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.5,
+        "track_width": 0.18,
         "tuning_profile": "",
-        "via_diameter": 1.2,
-        "via_drill": 0.6
+        "via_diameter": 0.5,
+        "via_drill": 0.25
       },
       {
-        "clearance": 0.3,
+        "clearance": 0.15,
+        "name": "Motor_Phase",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      },
+      {
+        "clearance": 0.15,
         "name": "Power_12V",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": -1,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.0,
+        "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 1.0,
-        "via_drill": 0.5
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      },
+      {
+        "clearance": 0.15,
+        "name": "Power_Logic",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.22,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      },
+      {
+        "clearance": 0.15,
+        "diff_pair_gap": 0.18,
+        "diff_pair_via_gap": 0.4,
+        "diff_pair_width": 0.18,
+        "name": "USB_Diff",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.18,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25
       }
     ],
     "meta": {
       "version": 5
     },
     "net_colors": null,
-    "netclass_assignments": null,
+    "netclass_assignments": {
+      "+12V": [
+        "Power_12V"
+      ],
+      "+3.3V": [
+        "Power_Logic"
+      ],
+      "+5V": [
+        "Power_Logic"
+      ],
+      "/Block 1: Power Input & Bulk DC-Link/+12V_FUSED": [
+        "Power_12V"
+      ],
+      "/Block 1: Power Input & Bulk DC-Link/+12V_RAW": [
+        "Power_12V"
+      ],
+      "/Block 1: Power Input & Bulk DC-Link/GATE_REV": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_HA": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_HB": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_HC": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_LA": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_LB": [
+        "Gate_Drive"
+      ],
+      "/Block 2: 3-Phase Inverter Power Stage/GATE_LC": [
+        "Gate_Drive"
+      ],
+      "/Block 5: STM32F405 Controller Core/+3.3VA": [
+        "Power_Logic"
+      ],
+      "/Block 8: USB-C Interface & ESD Protection/USB_DM_CON": [
+        "USB_Diff"
+      ],
+      "/Block 8: USB-C Interface & ESD Protection/USB_DP_CON": [
+        "USB_Diff"
+      ],
+      "DRV_BK_CB": [
+        "Power_Logic"
+      ],
+      "DRV_BK_SW": [
+        "Power_Logic"
+      ],
+      "DRV_DVDD": [
+        "Power_Logic"
+      ],
+      "DRV_GHA": [
+        "Gate_Drive"
+      ],
+      "DRV_GHB": [
+        "Gate_Drive"
+      ],
+      "DRV_GHC": [
+        "Gate_Drive"
+      ],
+      "DRV_GLA": [
+        "Gate_Drive"
+      ],
+      "DRV_GLB": [
+        "Gate_Drive"
+      ],
+      "DRV_GLC": [
+        "Gate_Drive"
+      ],
+      "DRV_VCP": [
+        "Power_Logic"
+      ],
+      "ISENSE_A+": [
+        "Motor_Phase"
+      ],
+      "ISENSE_B+": [
+        "Motor_Phase"
+      ],
+      "ISENSE_C+": [
+        "Motor_Phase"
+      ],
+      "PHASE_A": [
+        "Motor_Phase"
+      ],
+      "PHASE_B": [
+        "Motor_Phase"
+      ],
+      "PHASE_C": [
+        "Motor_Phase"
+      ],
+      "USB_DM": [
+        "USB_Diff"
+      ],
+      "USB_DP": [
+        "USB_Diff"
+      ],
+      "VBUS_USB": [
+        "Power_Logic"
+      ],
+      "/Block 3: TI DRV8323RS Gate Driver & 5V Buck/+5V_BUCK": [
+        "Power_Logic"
+      ],
+      "ISENSE_A-": [
+        "Default"
+      ],
+      "ISENSE_B-": [
+        "Default"
+      ],
+      "ISENSE_C-": [
+        "Default"
+      ],
+      "Net-(U4-VCAP)": [
+        "Power_Logic"
+      ]
+    },
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -694,8 +848,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "vera_vesc_starter.kicad_sch",
-        "name": "vera_vesc_starter",
+        "filename": "vera-vesc-prot2.kicad_sch",
+        "name": "vera-vesc-prot2",
         "uuid": "6ba6f6ff-b767-5ba5-a6f9-e2fe2c646f6d"
       }
     ],
